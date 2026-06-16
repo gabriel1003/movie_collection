@@ -1,0 +1,74 @@
+@baseUrl = http://localhost:8080
+@contentType = application/json
+
+### Health check
+GET {{baseUrl}}/health
+
+### Validation error - director name too short
+POST {{baseUrl}}/directors
+Content-Type: {{contentType}}
+
+{
+  "name": "Al"
+}
+
+
+### Conflict error - duplicated director name
+POST {{baseUrl}}/directors
+Content-Type: {{contentType}}
+
+{
+  "name": "Christopher Edward Nolan"
+}
+
+
+### Validation error - movie without required title
+POST {{baseUrl}}/movies
+Content-Type: {{contentType}}
+
+{
+  "title": "",
+  "description": "Invalid movie without title.",
+  "releaseYear": 2010,
+  "genre": "Science Fiction",
+  "directorId": 1
+}
+
+
+### Validation error - movie with future release year
+POST {{baseUrl}}/movies
+Content-Type: {{contentType}}
+
+{
+  "title": "Future Movie",
+  "description": "Invalid future movie.",
+  "releaseYear": 2027,
+  "genre": "Science Fiction",
+  "directorId": 1
+}
+
+
+### Not found error - movie with nonexistent director
+POST {{baseUrl}}/movies
+Content-Type: {{contentType}}
+
+{
+  "title": "Unknown Director Movie",
+  "description": "Movie with nonexistent director.",
+  "releaseYear": 2020,
+  "genre": "Drama",
+  "directorId": 999999
+}
+
+
+### Conflict error - duplicated movie title, year and director
+POST {{baseUrl}}/movies
+Content-Type: {{contentType}}
+
+{
+  "title": "Inception",
+  "description": "Duplicate movie.",
+  "releaseYear": 2010,
+  "genre": "Science Fiction",
+  "directorId": 1
+}

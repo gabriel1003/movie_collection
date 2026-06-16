@@ -1,0 +1,10 @@
+@baseUrl = http://localhost:8080
+@contentType = application/json
+
+PUT {{baseUrl}}/directors/1
+Content-Type: {{contentType}}
+
+{
+  "name": "Christopher Edward Nolan"
+}
+

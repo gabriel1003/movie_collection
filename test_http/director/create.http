@@ -1,0 +1,20 @@
+@baseUrl = http://localhost:8080
+@contentType = application/json
+
+POST {{baseUrl}}/directors
+Content-Type: {{contentType}}
+
+{
+  "name": "Christopher Nolan"
+}
+
+
+### Create director - Steven Spielberg
+# @name createDirectorSpielberg
+POST {{baseUrl}}/directors
+Content-Type: {{contentType}}
+
+{
+  "name": "Steven Spielberg"
+}
+

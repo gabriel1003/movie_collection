@@ -1,0 +1,29 @@
+@baseUrl = http://localhost:8080
+@contentType = application/json
+
+### Create movie - Inception
+# @name createMovieInception
+POST {{baseUrl}}/movies
+Content-Type: {{contentType}}
+
+{
+  "title": "Inception",
+  "description": "A thief who steals corporate secrets through dream-sharing technology.",
+  "releaseYear": 2010,
+  "genre": "Science Fiction",
+  "directorId": 1
+}
+
+### Create movie - Interstellar
+# @name createMovieInterstellar
+POST {{baseUrl}}/movies
+Content-Type: {{contentType}}
+
+{
+  "title": "Interstellar",
+  "description": "A team travels through a wormhole in search of a new home for humanity.",
+  "releaseYear": 2014,
+  "genre": "Science Fiction",
+  "directorId": 1
+}
+

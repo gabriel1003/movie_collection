@@ -1,0 +1,14 @@
+@baseUrl = http://localhost:8080
+@contentType = application/json
+
+PUT {{baseUrl}}/movies/1
+Content-Type: {{contentType}}
+
+{
+  "title": "Inception",
+  "description": "Updated description for Inception.",
+  "releaseYear": 2010,
+  "genre": "Sci-Fi",
+  "directorId": 1
+}
+

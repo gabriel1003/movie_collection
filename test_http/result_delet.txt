@@ -1,0 +1,45 @@
+saida da rota: GET http://localhost:8080/directors/1/movies que pega por id do diretor
+HTTP/1.1 200 OK
+Content-Type: application/json
+Date: Mon, 15 Jun 2026 09:59:05 GMT
+Content-Length: 307
+Connection: close
+
+[
+  {
+    "id": 1,
+    "title": "Inception",
+    "description": "A thief who steals corporate secrets through dream-sharing technology.",
+    "releaseYear": 2010,
+    "genre": "Science Fiction",
+    "directorId": 1
+  },
+  {
+    "id": 2,
+    "title": "Future Movie",
+    "description": "Invalid future movie.",
+    "releaseYear": 227,
+    "genre": "Science Fiction",
+    "directorId": 1
+  }
+]
+
+saida da rota: GET http://localhost:8080/movies/1 que pega diretor com detales
+HTTP/1.1 200 OK
+Content-Type: application/json
+Date: Mon, 15 Jun 2026 10:01:33 GMT
+Content-Length: 230
+Connection: close
+
+{
+  "id": 1,
+  "title": "Inception",
+  "description": "A thief who steals corporate secrets through dream-sharing technology.",
+  "releaseYear": 2010,
+  "genre": "Science Fiction",
+  "directorId": 1,
+  "director": {
+    "id": 1,
+    "name": "Christopher Edward Nolan"
+  }
+}

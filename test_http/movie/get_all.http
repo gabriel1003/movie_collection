@@ -1,0 +1,22 @@
+@baseUrl = http://localhost:8080
+@contentType = application/json
+
+### List all movies
+GET {{baseUrl}}/movies
+
+
+### List movies filtered by title
+GET {{baseUrl}}/movies?title=inter
+
+
+### List movies filtered by genre
+GET {{baseUrl}}/movies?genre=science
+
+
+### List movies filtered by release year
+GET {{baseUrl}}/movies?releaseYear=2010
+
+
+### List movies filtered by title, genre and release year
+GET {{baseUrl}}/movies?title=inception&genre=science&releaseYear=2010
+
