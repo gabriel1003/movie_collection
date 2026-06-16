@@ -1,0 +1,24 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: movie
+    restart: unless-stopped
+
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres123
+      POSTGRES_DB: movie_collection
+
+    ports:
+      - "5432:5432"
+
+    # Persistência em pasta local (histórico fica no disco)
+    volumes:
+      - ./postgres_data:/var/lib/postgresql/data
+
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d movie"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
